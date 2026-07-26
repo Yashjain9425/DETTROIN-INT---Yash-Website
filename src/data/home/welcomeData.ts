@@ -1,48 +1,37 @@
 export interface LeadershipProfile {
   name: string;
   role: string;
-  quote?: string;
-  image?: string;
+  quote: string;
+  initials: string;
 }
 
 export interface WelcomeContent {
   title: string;
-  subtitle: string;
+  readMoreHref: string;
   paragraphs: string[];
   leadership: LeadershipProfile[];
-  values: {
-    title: string;
-    description: string;
-  }[];
 }
 
 export const welcomeData: WelcomeContent = {
-  title: "The Pavna Promise",
-  subtitle: "A profound belief that education is not merely a destination, but a beautiful journey of becoming.",
+  title: "Welcome to Pavna School, Aligarh",
+  readMoreHref: "https://pavnaschoolaligarh.com/overview/",
   paragraphs: [
-    "Pavna School (formerly Delhi Public School, Aligarh / DPS Aligarh) was founded in 1998 under the vision of Shri Pawan Jain. Our educational philosophy is guided by the core belief that every learner has the capacity to leave an indelible, compassionate mark on the global canvas.",
-    "Under our 'One Pavna, One System' philosophy, we integrate child-led Montessori pedagogy for early year development with the Social, Emotional, and Ethical Learning (SEEL) curriculum, ensuring an environment that balances academic rigor with mental and emotional well-being.",
-    "We offer a values-based learning environment that pairs state-of-the-art facilities like digital classrooms, science labs, and sports arenas with traditional morals, empowering students to build resilience, cultivate curiosity, and lead with purpose."
+    "Founded in 1998 by Shri Pawan Jain (Founder, Pavna Group), Pavna School (formerly DPS Aligarh) began as a dream to provide innovative, world-class education, shaping young minds in a supportive environment.",
+    "We strive to ignite a passion for learning and develop practical skills for a rapidly evolving world. Our cultural tapestry cohesively envelops a nurturing, inclusive community where every student is empowered to achieve their full potential.",
+    "Guided by our commitment to excellence, we dedicate ourselves to preparing students to be ethical, knowledgeable, and impactful leaders, ready to contribute to society and excel in their chosen fields."
   ],
   leadership: [
     {
-      name: "Mr. Ashank Bhandari",
-      role: "Chairman",
-      quote: "Blending intellect with humility and tradition with innovation to nurture the next generation of global leaders."
+      name: "Ms. Priya Jain",
+      role: "Our Chairperson",
+      quote: "At Pavna School (formerly DPS Aligarh), we take pride in shaping not only bright minds but also compassionate hearts. For us, education is a holistic journey that extends beyond academic success, nurturing emotional well-being, moral values, and resilience. We believe learning should be a joyful and enriching experience, free from undue pressure. By fostering a positive and stress-free environment, we empower students to explore their unique potential with confidence. This approach instills a genuine love for learning, sharpens focus, and helps shape well-rounded individuals prepared to thrive in all aspects of life.",
+      initials: "PJ"
     },
     {
-      name: "Mrs. Arti Jha",
+      name: "Ms. Arti Jha",
       role: "Principal",
-      quote: "Empowering children to discover their best versions through experiential, child-centric, and inquiry-led learning."
+      quote: "I am pleased and privileged to be the principal of Pavna School, Aligarh. Formerly known as DPS Aligarh, the institution has established a reputation for academic and holistic excellence through the hard work of our students, teachers, parents, and staff at a school with such a rich tradition both in and out of the classroom. We, on the other hand, do not believe in complacency. Our country’s education is changing into a new form, shifting from content to concept. We, too, are committed and dedicated to overcoming the paradigm shift difficulty. The school is embracing and adjusting the modifications in a comprehensive manner.",
+      initials: "AJ"
     }
-  ],
-  values: [
-    { title: "Resilience", description: "Learning to view challenges as opportunities for growth." },
-    { title: "Hustle", description: "Combining passionate effort with focus and determination." },
-    { title: "Compassion", description: "Acting with empathy, kindness, and mindfulness." },
-    { title: "Respect", description: "Valuing self, others, and the world around us." },
-    { title: "Curiosity", description: "Encouraging inquiries, questions, and continuous learning." },
-    { title: "Intellect", description: "Fostering deep knowledge, problem-solving, and logic." },
-    { title: "Inclusivity", description: "Celebrating diversity and welcoming every voice." }
   ]
 };

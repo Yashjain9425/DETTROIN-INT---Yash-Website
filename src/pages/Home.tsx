@@ -3,10 +3,12 @@ import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
 import { EnquiryModal } from "../components/EnquiryModal";
 import { Hero } from "../sections/home/Hero";
-import { StatsBanner } from "../sections/home/StatsBanner";
 import { WelcomeSection } from "../sections/home/WelcomeSection";
 import { ExperiencePillars } from "../sections/home/ExperiencePillars";
-import { NoticeBoard } from "../sections/home/NoticeBoard";
+import { VisitorsLegacy } from "../sections/home/VisitorsLegacy";
+import { BrochureBanner } from "../sections/home/BrochureBanner";
+import { GalleryLife } from "../sections/home/GalleryLife";
+import { FAQSection } from "../sections/home/FAQSection";
 import { ContactSection } from "../sections/home/ContactSection";
 
 export const Home: React.FC = () => {
@@ -30,23 +32,31 @@ export const Home: React.FC = () => {
 
       {/* Main Structural Elements */}
       <main id="main-content" className="flex-grow">
+        
         {/* Hero Slide Banner */}
-        <Hero onOpenEnquiry={handleOpenEnquiry} />
+        <Hero />
 
-        {/* Animated Statistics */}
-        <StatsBanner />
-
-        {/* School Welcome & Core Values Timeline */}
+        {/* School Welcome & Leadership quotes */}
         <WelcomeSection />
 
         {/* Core Pillars Experience Grid */}
         <ExperiencePillars />
 
-        {/* Notices Board Accordions */}
-        <NoticeBoard />
+        {/* Distinguished Visitors list */}
+        <VisitorsLegacy />
 
-        {/* Multi-campus details and form queries */}
+        {/* Mid-page Brochure Banner */}
+        <BrochureBanner />
+
+        {/* Photo Gallery categories */}
+        <GalleryLife />
+
+        {/* Frequently Asked Questions accordions */}
+        <FAQSection />
+
+        {/* Multi-campus details and quick anchors */}
         <ContactSection />
+        
       </main>
 
       {/* Footer Addresses block */}

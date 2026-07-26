@@ -3,40 +3,30 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, ChevronLeft, ChevronRight, Play, Pause } from "lucide-react";
 import { Button } from "../../components/Button";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
+import { heroData } from "../../data/home/heroData";
 import { cn } from "../../utils/cn";
 
-export interface HeroProps {
-  onOpenEnquiry: () => void;
-}
-
-const slideImages = [
-  "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1920&q=80",
-  "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1920&q=80",
-  "https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=1920&q=80",
-];
-
-export const Hero: React.FC<HeroProps> = ({ onOpenEnquiry }) => {
+export const Hero: React.FC = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
   const shouldReduceMotion = useReducedMotion();
 
-  // Slide rotator interval
   useEffect(() => {
     if (!isPlaying || shouldReduceMotion) return;
 
     const interval = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % slideImages.length);
+      setCurrentSlide((prev) => (prev + 1) % heroData.slides.length);
     }, 6000);
 
     return () => clearInterval(interval);
   }, [isPlaying, shouldReduceMotion]);
 
   const handlePrev = () => {
-    setCurrentSlide((prev) => (prev - 1 + slideImages.length) % slideImages.length);
+    setCurrentSlide((prev) => (prev - 1 + heroData.slides.length) % heroData.slides.length);
   };
 
   const handleNext = () => {
-    setCurrentSlide((prev) => (prev + 1) % slideImages.length);
+    setCurrentSlide((prev) => (prev + 1) % heroData.slides.length);
   };
 
   const handleScrollDown = () => {
@@ -58,24 +48,23 @@ export const Hero: React.FC<HeroProps> = ({ onOpenEnquiry }) => {
             exit={{ opacity: 0 }}
             transition={{ duration: 1.2 }}
             className="absolute inset-0 bg-cover bg-center"
-            style={{ backgroundImage: `url(${slideImages[currentSlide]})` }}
+            style={{ backgroundImage: `url(${heroData.slides[currentSlide].image})` }}
           />
         </AnimatePresence>
-        {/* Contrast Overlay */}
-        <div className="absolute inset-0 bg-primary/70 backdrop-brightness-75" />
+        <div className="absolute inset-0 bg-primary/65 backdrop-brightness-90" />
       </div>
 
       {/* Main Content Layout */}
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white select-none">
         
-        {/* tag reveal */}
+        {/* Tagline */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           className="inline-flex items-center gap-2 bg-accent-green/20 backdrop-blur-sm border border-accent-green/30 rounded-full px-4 py-1.5 mb-6 text-xs md:text-sm font-semibold tracking-wider uppercase text-accent-green-light font-sans"
         >
-          <span>Pavna School, Aligarh</span>
+          <span>{heroData.tagline}</span>
         </motion.div>
 
         {/* Headline */}
@@ -83,39 +72,36 @@ export const Hero: React.FC<HeroProps> = ({ onOpenEnquiry }) => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
-          className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold font-display leading-tight tracking-tight max-w-5xl mx-auto mb-6"
+          className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold font-display leading-tight tracking-tight max-w-5xl mx-auto mb-10"
         >
-          Shaping Tomorrow's Leaders Today
+          {heroData.title}
         </motion.h1>
-
-        {/* Subtitle */}
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          className="text-lg sm:text-xl md:text-2xl text-white/90 font-sans max-w-3xl mx-auto mb-10 leading-relaxed font-light"
-        >
-          Holistic education. Strong values. Limitless opportunities.
-        </motion.p>
 
         {/* CTAs */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
+          transition={{ duration: 0.8, delay: 0.4 }}
           className="flex flex-col sm:flex-row items-center justify-center gap-4"
         >
-          <Button variant="primary" size="lg" onClick={onOpenEnquiry} className="w-full sm:w-auto gap-2">
-            Apply Online
-            <ArrowRight size={20} />
-          </Button>
+          <a
+            href={heroData.ctaHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full sm:w-auto focus:outline-none"
+          >
+            <Button variant="primary" size="lg" className="w-full gap-2">
+              {heroData.ctaText}
+              <ArrowRight size={20} />
+            </Button>
+          </a>
           <Button
             variant="outline"
             size="lg"
             onClick={handleScrollDown}
             className="w-full sm:w-auto border-white text-white hover:bg-white/10"
           >
-            Explore Campus
+            Explore Curriculum
           </Button>
         </motion.div>
 
@@ -134,7 +120,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenEnquiry }) => {
             {isPlaying ? <Pause size={18} /> : <Play size={18} />}
           </button>
           <div className="flex gap-2">
-            {slideImages.map((_, index) => (
+            {heroData.slides.map((_, index) => (
               <button
                 key={index}
                 onClick={() => setCurrentSlide(index)}

@@ -2,7 +2,8 @@ import React from "react";
 import { motion } from "framer-motion";
 import { welcomeData } from "../../data/home/welcomeData";
 import { SectionHeading } from "../../components/SectionHeading";
-import { Quote, Heart } from "lucide-react";
+import { Quote, ArrowRight } from "lucide-react";
+import { Button } from "../../components/Button";
 
 export const WelcomeSection: React.FC = () => {
   return (
@@ -11,16 +12,18 @@ export const WelcomeSection: React.FC = () => {
         
         {/* Title Heading */}
         <SectionHeading
-          tag="Welcome to Pavna School"
+          tag="About Us"
           title="Nurturing Excellence, Grounded in Values"
-          subtitle={welcomeData.subtitle}
           align="center"
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start mt-8">
           
-          {/* Left Column: School Story & The Promise Values (7 Cols) */}
-          <div className="lg:col-span-7 space-y-8">
+          {/* Left Column: School Story (7 Cols) */}
+          <div className="lg:col-span-7 space-y-6">
+            <h3 className="text-2xl font-bold font-display text-primary leading-tight">
+              {welcomeData.title}
+            </h3>
             <div className="space-y-4 text-secondary leading-relaxed font-sans text-base sm:text-lg">
               {welcomeData.paragraphs.map((p, index) => (
                 <motion.p
@@ -35,38 +38,25 @@ export const WelcomeSection: React.FC = () => {
               ))}
             </div>
 
-            {/* Core Values display */}
-            <div className="pt-6">
-              <h3 className="text-xl font-bold font-display text-primary mb-4 flex items-center gap-2">
-                <Heart size={20} className="text-accent-green" />
-                Seven Core Values of Our Promise
-              </h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {welcomeData.values.map((val, index) => (
-                  <motion.div
-                    key={val.title}
-                    initial={{ opacity: 0, y: 10 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.4, delay: index * 0.05 }}
-                    className="p-4 bg-white rounded-xl border border-border hover:border-accent-green/30 hover:shadow-sm transition-all"
-                  >
-                    <span className="font-bold text-accent-green font-sans text-sm block mb-1">
-                      # {val.title}
-                    </span>
-                    <p className="text-xs text-muted leading-relaxed font-sans">
-                      {val.description}
-                    </p>
-                  </motion.div>
-                ))}
-              </div>
+            <div className="pt-4">
+              <a
+                href={welcomeData.readMoreHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block focus:outline-none"
+              >
+                <Button variant="outline" className="gap-2 border-primary text-primary hover:bg-primary/5">
+                  Read More
+                  <ArrowRight size={16} />
+                </Button>
+              </a>
             </div>
           </div>
 
-          {/* Right Column: Leadership Quotes (5 Cols) */}
+          {/* Right Column: Leadership Messages (5 Cols) */}
           <div className="lg:col-span-5 space-y-6 lg:sticky lg:top-24">
             <h3 className="text-xl font-bold font-display text-primary mb-2">
-              School Leadership
+              Leadership Message
             </h3>
             
             {welcomeData.leadership.map((lead, index) => (
@@ -80,11 +70,9 @@ export const WelcomeSection: React.FC = () => {
               >
                 <Quote className="absolute top-4 right-4 text-accent-green/10 w-12 h-12" />
                 
-                {lead.quote && (
-                  <p className="text-secondary italic text-sm md:text-base leading-relaxed font-sans relative z-10">
-                    "{lead.quote}"
-                  </p>
-                )}
+                <p className="text-secondary italic text-sm leading-relaxed font-sans relative z-10">
+                  "{lead.quote}"
+                </p>
                 
                 <div className="pt-2 border-t border-border flex items-center justify-between">
                   <div>
@@ -95,9 +83,9 @@ export const WelcomeSection: React.FC = () => {
                       {lead.role}
                     </p>
                   </div>
-                  {/* Decorative Initials Headshot */}
+                  {/* Initials Placeholder */}
                   <div className="w-10 h-10 rounded-full bg-primary/5 flex items-center justify-center font-bold text-sm text-primary font-display border border-border">
-                    {lead.name.split(' ').map(n => n[0]).join('')}
+                    {lead.initials}
                   </div>
                 </div>
               </motion.div>
