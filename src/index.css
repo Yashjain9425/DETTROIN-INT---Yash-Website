@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #0B1B3D;
+  --color-primary-dark: #060F24;
+  --color-secondary: #1D3557;
+  --color-accent-green: #2D6A4F;
+  --color-accent-green-light: #52B788;
+  --color-warm-white: #FAF9F6;
+  --color-charcoal: #212529;
+  --color-muted: #6C757D;
+  --color-border: #E9ECEF;
+
+  --font-display: "Playfair Display", serif;
+  --font-sans: "Outfit", sans-serif;
+
+  --shadow-premium: 0 4px 25px -5px rgba(11, 27, 61, 0.05);
+  --shadow-premium-hover: 0 20px 40px -15px rgba(11, 27, 61, 0.1);
+}
+
+body {
+  background-color: var(--color-warm-white);
+  color: var(--color-charcoal);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Custom visible focus styles for accessibility */
+:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-accent-green), 0 0 0 4px var(--color-warm-white);
+}
+
+@utility text-glow {
+  text-shadow: 0 0 20px rgba(82, 183, 136, 0.2);
+}
