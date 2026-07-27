@@ -7,12 +7,13 @@ import { cn } from "../utils/cn";
 
 export interface NavbarProps {
   onOpenEnquiry: () => void;
+  solid?: boolean;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ onOpenEnquiry }) => {
+export const Navbar: React.FC<NavbarProps> = ({ onOpenEnquiry, solid }) => {
   const [isOpen, setIsOpen] = useState(false);
   const scrollY = useScrollPosition();
-  const isScrolled = scrollY > 20;
+  const isScrolled = solid || scrollY > 20;
 
   // ESC key collapses mobile menu
   useEffect(() => {
@@ -24,16 +25,41 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenEnquiry }) => {
   }, []);
 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string, isExternal?: boolean) => {
-    if (isExternal) return; // Allow natural navigation for external links
+    if (isExternal) return;
 
     e.preventDefault();
     setIsOpen(false);
 
+    // If it's a pathname link (starts with /), route on client side
+    if (href.startsWith("/")) {
+      window.history.pushState(null, "", href);
+      window.dispatchEvent(new Event("popstate"));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
+    // Scroll to top for root empty hash
+    if (href === "#" || href === "") {
+      window.history.pushState(null, "", "/");
+      window.dispatchEvent(new Event("popstate"));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
+    // Standard hash-scrolling
     const targetElement = document.querySelector(href);
     if (targetElement) {
       targetElement.scrollIntoView({ behavior: "smooth" });
-      // Update browser hash silently without reload
       window.history.pushState(null, "", href);
+    } else {
+      // If we are on a subpage and click a hash link (e.g. #campuses), route to home first and then scroll
+      if (window.location.pathname !== "/") {
+        window.history.pushState(null, "", "/" + href);
+        window.dispatchEvent(new Event("popstate"));
+        setTimeout(() => {
+          document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
+        }, 100);
+      }
     }
   };
 

@@ -15,7 +15,7 @@ export const navigationData: NavItem[] = [
   {
     label: "About Us",
     items: [
-      { label: "Overview", href: "#welcome" },
+      { label: "Overview", href: "/overview" },
       { label: "CBSE & School Policies", href: "https://pavnaschoolaligarh.com/cbse/", isExternal: true },
       { label: "School Managing Committee", href: "https://pavnaschoolaligarh.com/school-managing-committee/", isExternal: true },
       { label: "Blog", href: "https://pavnaschoolaligarh.com/blog/", isExternal: true },

@@ -86,7 +86,24 @@ export const Footer: React.FC = () => {
                         onClick={(e) => {
                           if (!subItem.isExternal) {
                             e.preventDefault();
-                            document.querySelector(subItem.href)?.scrollIntoView({ behavior: "smooth" });
+                            if (subItem.href.startsWith("/")) {
+                              window.history.pushState(null, "", subItem.href);
+                              window.dispatchEvent(new Event("popstate"));
+                              window.scrollTo({ top: 0, behavior: "smooth" });
+                            } else {
+                              const targetElement = document.querySelector(subItem.href);
+                              if (targetElement) {
+                                targetElement.scrollIntoView({ behavior: "smooth" });
+                              } else {
+                                if (window.location.pathname !== "/") {
+                                  window.history.pushState(null, "", "/" + subItem.href);
+                                  window.dispatchEvent(new Event("popstate"));
+                                  setTimeout(() => {
+                                    document.querySelector(subItem.href)?.scrollIntoView({ behavior: "smooth" });
+                                  }, 100);
+                                }
+                              }
+                            }
                           }
                         }}
                         className="text-xs text-white/70 hover:text-white transition-colors py-1 block focus:outline-none focus:ring-1 focus:ring-accent-green-light rounded font-light"
@@ -102,7 +119,18 @@ export const Footer: React.FC = () => {
                         href="#campuses"
                         onClick={(e) => {
                           e.preventDefault();
-                          document.querySelector("#campuses")?.scrollIntoView({ behavior: "smooth" });
+                          const targetElement = document.querySelector("#campuses");
+                          if (targetElement) {
+                            targetElement.scrollIntoView({ behavior: "smooth" });
+                          } else {
+                            if (window.location.pathname !== "/") {
+                              window.history.pushState(null, "", "/#campuses");
+                              window.dispatchEvent(new Event("popstate"));
+                              setTimeout(() => {
+                                document.querySelector("#campuses")?.scrollIntoView({ behavior: "smooth" });
+                              }, 100);
+                            }
+                          }
                         }}
                         className="text-xs text-white/70 hover:text-white transition-colors py-1 block focus:outline-none focus:ring-1 focus:ring-accent-green-light rounded font-light"
                       >

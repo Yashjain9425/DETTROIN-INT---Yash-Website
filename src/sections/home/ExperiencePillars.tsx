@@ -41,6 +41,18 @@ export const ExperiencePillars: React.FC = () => {
                 transition={{ duration: 0.5, delay: index * 0.05 }}
                 className="group flex flex-col bg-warm-white rounded-2xl overflow-hidden border border-border hover:border-accent-green/30 hover:shadow-premium transition-all duration-300"
               >
+                {/* Featured Top Image Header */}
+                {pillar.imageFallback && (
+                  <div className="h-40 overflow-hidden border-b border-border bg-primary/5">
+                    <img
+                      src={pillar.imageFallback}
+                      alt={pillar.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                  </div>
+                )}
+
                 {/* Icon & Title Block */}
                 <div className="p-6 pb-4 border-b border-border bg-white flex items-center gap-3">
                   <div className="p-2 bg-accent-green/10 rounded-lg text-accent-green group-hover:bg-accent-green group-hover:text-white transition-colors duration-300 flex-shrink-0">

@@ -38,7 +38,23 @@ export const WelcomeSection: React.FC = () => {
               ))}
             </div>
 
-            <div className="pt-4">
+            {/* Embedded Official School Group Image */}
+            <motion.div
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+              className="my-6 rounded-2xl overflow-hidden shadow-sm border border-border max-w-xl"
+            >
+              <img
+                src="https://pavnaschoolaligarh.com/wp-content/uploads/2026/04/Group-3-1.webp"
+                alt="Pavna School Students Group"
+                loading="lazy"
+                className="w-full h-auto object-cover hover:scale-[1.02] transition-transform duration-500"
+              />
+            </motion.div>
+
+            <div className="pt-2">
               <a
                 href={welcomeData.readMoreHref}
                 target="_blank"
